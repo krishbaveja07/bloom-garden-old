@@ -7,10 +7,26 @@
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #note{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);width:min(560px,88vw);text-align:center;color:#fff;font:400 clamp(15px,2.3vh,20px)/1.55 Georgia,"Times New Roman",serif;text-shadow:0 0 10px #000,0 0 22px #000;pointer-events:none}
+  #note p{margin:0 0 .55em;opacity:0;transform:translateY(8px);transition:opacity 1.6s ease,transform 1.6s ease}
+  #note p.on{opacity:1;transform:none}
+  #note p.big{font-size:1.25em;font-style:italic}
+  @media (min-aspect-ratio:1/1){#note{left:3vw;bottom:50%;transform:translateY(50%);width:25vw;text-align:left}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="note">
+<p class="big">Hey you.</p>
+<p>I know today was heavy, and I'm sorry you had a fight with your parents.</p>
+<p>It doesn't change who you are, and families always find their way back.</p>
+<p>Take a deep breath. I'm right here, and I love you.</p>
+<p class="big">I made these flowers out of code, just for you. &#10084;&#65039;</p>
+</div>
+<script>
+document.querySelectorAll('#note p').forEach((p, i) => setTimeout(() => p.classList.add('on'), 1500 + i * 2600));
+</script>
+
 <script>
 
 const TAU = Math.PI * 2;
